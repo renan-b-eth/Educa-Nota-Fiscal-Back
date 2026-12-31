@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { LogIn, School, ShieldCheck, UserCheck, AlertCircle, Sparkles, CheckCircle2 } from 'lucide-react';
+import { LogIn, School, ShieldCheck, UserCheck, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,12 +37,6 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleQuickLogin = (email: string) => {
-    setLogin(email);
-    setPassword('Educa@2026!');
-    setErrorMessage(null);
   };
 
   return (
@@ -132,54 +126,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Atalhos Rápidos para Teste dos Perfis */}
-          <div className="mt-6 pt-5 border-t border-slate-100">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-2.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>Acesso Rápido para Demonstração (Seed):</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 text-[11px]">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('adm.geral@educaforadacaixa.com.br')}
-                className="text-left p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
-              >
-                <div className="font-semibold text-slate-800">Adm Geral</div>
-                <div className="text-slate-500 truncate">Educa Fora Caixa</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('diretora@cas1.org.br')}
-                className="text-left p-2 rounded-lg bg-teal-50/60 hover:bg-teal-50 border border-teal-200/60 transition-colors"
-              >
-                <div className="font-semibold text-[#00838F]">Diretora</div>
-                <div className="text-slate-500 truncate">Sandra Regina</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('secretaria@cas1.org.br')}
-                className="text-left p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
-              >
-                <div className="font-semibold text-slate-800">Secretaria</div>
-                <div className="text-slate-500 truncate">Ana Paula</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('professora@cas1.org.br')}
-                className="text-left p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
-              >
-                <div className="font-semibold text-slate-800">Professora</div>
-                <div className="text-slate-500 truncate">Juliana Mendes</div>
-              </button>
-            </div>
-            <p className="text-[10px] text-slate-400 mt-2 text-center">
-              Senha padrão para todos os perfis: <span className="font-mono font-semibold">Educa@2026!</span>
-            </p>
           </div>
-        </div>
 
         {/* Rodapé institucional */}
         <div className="text-center mt-6 text-xs text-slate-400">
